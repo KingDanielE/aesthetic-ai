@@ -1,0 +1,43 @@
+name: AestheticCamera
+options:
+  bundleIdPrefix: com.ofirco
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  AestheticCameraCore:
+    path: Packages/AestheticCameraCore
+targets:
+  AestheticCamera:
+    type: application
+    platform: iOS
+    sources:
+      - path: AestheticCamera
+        excludes:
+          - Resources
+    resources:
+      - path: AestheticCamera/Resources/Assets.xcassets
+      - path: AestheticCamera/Resources/PrivacyInfo.xcprivacy
+    dependencies:
+      - package: AestheticCameraCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ofirco.aestheticcamera
+        PRODUCT_NAME: Aesthetic Camera
+        INFOPLIST_FILE: AestheticCamera/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        SUPPORTS_MACCATALYST: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+    scheme:
+      gatherCoverageData: true

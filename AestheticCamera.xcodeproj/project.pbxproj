@@ -1,0 +1,500 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0363437BE63BF57F2ED6E039 /* FaceCaptureController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85F7E2A5D3D8146A123D53C5 /* FaceCaptureController.swift */; };
+		041146C231ACBB58B91B3682 /* GuidedCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8E9CC1B83BAD265990D6205 /* GuidedCaptureView.swift */; };
+		086C2C8EA7C9F32C15125FD0 /* ARFaceCameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81323F1CB0799445FA532454 /* ARFaceCameraView.swift */; };
+		171DF2C8EE21162EF5E6FDBA /* AngleCoverageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7786A89DEA17237548C7B828 /* AngleCoverageView.swift */; };
+		407ECE59DF415C8182B06BD3 /* AestheticCameraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 964FDBD2129F9397EAFFBCEB /* AestheticCameraApp.swift */; };
+		596C598E7109DF47EE036DAC /* PreparationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66B69CE297BBF74CD14C5A38 /* PreparationView.swift */; };
+		6149CDA27828B7333A5A905C /* SessionListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFD141696BE8529CB0AB5AA1 /* SessionListView.swift */; };
+		756387CEF4DE8D587ECCB271 /* LocalCaptureImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C531B1A3C0D00C86D13FEA0A /* LocalCaptureImage.swift */; };
+		79EE80740E1AFC10369B3E1B /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDFA4FFEECC4F68C4EE58447 /* AppRoute.swift */; };
+		84F1059257D13CBA4F488DCF /* FaceGuideOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A7D697CE6640EB9F94A9C31 /* FaceGuideOverlay.swift */; };
+		949553AE80B80973CECFCA61 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64730363061DC5E67F963EA3 /* RootView.swift */; };
+		988BA8AD2754F22C718DE982 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE8CC299F537A9F12C841E52 /* AppModel.swift */; };
+		9B7D6E396C86FE0BE370F45F /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 151EB28915413BD7B4E3E564 /* AppTheme.swift */; };
+		9ED57D24E95F78FF061891B5 /* AestheticCameraCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1FE4DF834C86A8A8B1BB7FAE /* AestheticCameraCore */; };
+		C6653D9C64D3C45E933C0F34 /* CaptureReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B290E9E1300442897805BCD3 /* CaptureReviewView.swift */; };
+		C99D0FEA6A3C1328AB495EB3 /* CapturedFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8CD0B47349F2714FB187D53 /* CapturedFrame.swift */; };
+		CAF1DAD5FA7CCE1786EC6935 /* SessionRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F31908C09084A11256C4F91 /* SessionRepository.swift */; };
+		CDE1A334FAF503BAE1981368 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD3CECFFA06C8DC9F865D1A4 /* HomeView.swift */; };
+		E4EADFF63BF0EABAC6237084 /* StoredCaptureSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C626015FDF662C2121C4873 /* StoredCaptureSession.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0C626015FDF662C2121C4873 /* StoredCaptureSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredCaptureSession.swift; sourceTree = "<group>"; };
+		151EB28915413BD7B4E3E564 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		3F31908C09084A11256C4F91 /* SessionRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRepository.swift; sourceTree = "<group>"; };
+		5A7D697CE6640EB9F94A9C31 /* FaceGuideOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceGuideOverlay.swift; sourceTree = "<group>"; };
+		64730363061DC5E67F963EA3 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		66B69CE297BBF74CD14C5A38 /* PreparationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreparationView.swift; sourceTree = "<group>"; };
+		73AC423E91AD78774C13579C /* AestheticCamera.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AestheticCamera.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7786A89DEA17237548C7B828 /* AngleCoverageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AngleCoverageView.swift; sourceTree = "<group>"; };
+		81323F1CB0799445FA532454 /* ARFaceCameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARFaceCameraView.swift; sourceTree = "<group>"; };
+		85F7E2A5D3D8146A123D53C5 /* FaceCaptureController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceCaptureController.swift; sourceTree = "<group>"; };
+		964FDBD2129F9397EAFFBCEB /* AestheticCameraApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AestheticCameraApp.swift; sourceTree = "<group>"; };
+		A44D621357C514947FBB6512 /* AestheticCameraCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = AestheticCameraCore; path = Packages/AestheticCameraCore; sourceTree = SOURCE_ROOT; };
+		AE8CC299F537A9F12C841E52 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		AFD141696BE8529CB0AB5AA1 /* SessionListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionListView.swift; sourceTree = "<group>"; };
+		B290E9E1300442897805BCD3 /* CaptureReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureReviewView.swift; sourceTree = "<group>"; };
+		B8E9CC1B83BAD265990D6205 /* GuidedCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidedCaptureView.swift; sourceTree = "<group>"; };
+		C531B1A3C0D00C86D13FEA0A /* LocalCaptureImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalCaptureImage.swift; sourceTree = "<group>"; };
+		C8CD0B47349F2714FB187D53 /* CapturedFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapturedFrame.swift; sourceTree = "<group>"; };
+		CD3CECFFA06C8DC9F865D1A4 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		DDFA4FFEECC4F68C4EE58447 /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRoute.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		60D4A36705E0AB6E9188931D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9ED57D24E95F78FF061891B5 /* AestheticCameraCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		076F67012D761029AD34914E /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C8CD0B47349F2714FB187D53 /* CapturedFrame.swift */,
+				0C626015FDF662C2121C4873 /* StoredCaptureSession.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		0D64FC5F82B7E0EA34A27D94 = {
+			isa = PBXGroup;
+			children = (
+				1406163875AAF00B3A98F4ED /* AestheticCamera */,
+				B0FBC51A310FA4967AA10770 /* Packages */,
+				9FFFB1FE4B0F144DD31CEC3A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1406163875AAF00B3A98F4ED /* AestheticCamera */ = {
+			isa = PBXGroup;
+			children = (
+				D256A456CBF1BBA37628B2A4 /* App */,
+				8AD905303CC3ED4FF1F760AF /* Camera */,
+				E9E1ABC744D8FFD2E3210229 /* Design */,
+				24BC2B91FDD554C6FA1ABF44 /* Features */,
+				076F67012D761029AD34914E /* Models */,
+				619095E72C20E570EFBA1E24 /* Storage */,
+			);
+			path = AestheticCamera;
+			sourceTree = "<group>";
+		};
+		24BC2B91FDD554C6FA1ABF44 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				F5A443EC32B43EAA867175EB /* Capture */,
+				B239830E018AAEE06C4506DB /* Home */,
+				6C07277E789156FDA326BC02 /* Preparation */,
+				CA8BC33792BF1C9138A9508A /* Review */,
+				C7CE32282FE69D06B1BD6064 /* Sessions */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		619095E72C20E570EFBA1E24 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				3F31908C09084A11256C4F91 /* SessionRepository.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		6C07277E789156FDA326BC02 /* Preparation */ = {
+			isa = PBXGroup;
+			children = (
+				66B69CE297BBF74CD14C5A38 /* PreparationView.swift */,
+			);
+			path = Preparation;
+			sourceTree = "<group>";
+		};
+		8AD905303CC3ED4FF1F760AF /* Camera */ = {
+			isa = PBXGroup;
+			children = (
+				81323F1CB0799445FA532454 /* ARFaceCameraView.swift */,
+				85F7E2A5D3D8146A123D53C5 /* FaceCaptureController.swift */,
+			);
+			path = Camera;
+			sourceTree = "<group>";
+		};
+		9FFFB1FE4B0F144DD31CEC3A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				73AC423E91AD78774C13579C /* AestheticCamera.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B0FBC51A310FA4967AA10770 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				A44D621357C514947FBB6512 /* AestheticCameraCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		B239830E018AAEE06C4506DB /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				CD3CECFFA06C8DC9F865D1A4 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		C7CE32282FE69D06B1BD6064 /* Sessions */ = {
+			isa = PBXGroup;
+			children = (
+				AFD141696BE8529CB0AB5AA1 /* SessionListView.swift */,
+			);
+			path = Sessions;
+			sourceTree = "<group>";
+		};
+		CA8BC33792BF1C9138A9508A /* Review */ = {
+			isa = PBXGroup;
+			children = (
+				B290E9E1300442897805BCD3 /* CaptureReviewView.swift */,
+				C531B1A3C0D00C86D13FEA0A /* LocalCaptureImage.swift */,
+			);
+			path = Review;
+			sourceTree = "<group>";
+		};
+		D256A456CBF1BBA37628B2A4 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				964FDBD2129F9397EAFFBCEB /* AestheticCameraApp.swift */,
+				AE8CC299F537A9F12C841E52 /* AppModel.swift */,
+				DDFA4FFEECC4F68C4EE58447 /* AppRoute.swift */,
+				64730363061DC5E67F963EA3 /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E9E1ABC744D8FFD2E3210229 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				151EB28915413BD7B4E3E564 /* AppTheme.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		F5A443EC32B43EAA867175EB /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				7786A89DEA17237548C7B828 /* AngleCoverageView.swift */,
+				5A7D697CE6640EB9F94A9C31 /* FaceGuideOverlay.swift */,
+				B8E9CC1B83BAD265990D6205 /* GuidedCaptureView.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2FD2505144D90BBB1BC746A8 /* AestheticCamera */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D45808746A21DB7B42EB69FC /* Build configuration list for PBXNativeTarget "AestheticCamera" */;
+			buildPhases = (
+				92D59103BFCA4FF12496EAAC /* Sources */,
+				60D4A36705E0AB6E9188931D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AestheticCamera;
+			packageProductDependencies = (
+				1FE4DF834C86A8A8B1BB7FAE /* AestheticCameraCore */,
+			);
+			productName = AestheticCamera;
+			productReference = 73AC423E91AD78774C13579C /* AestheticCamera.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0A6FAE0EC40D0091F47ECE49 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					2FD2505144D90BBB1BC746A8 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = CA6E43B94E0A5E7917389A9C /* Build configuration list for PBXProject "AestheticCamera" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0D64FC5F82B7E0EA34A27D94;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				61EB8E4D65160DAD15995BDC /* XCLocalSwiftPackageReference "Packages/AestheticCameraCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9FFFB1FE4B0F144DD31CEC3A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2FD2505144D90BBB1BC746A8 /* AestheticCamera */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		92D59103BFCA4FF12496EAAC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				086C2C8EA7C9F32C15125FD0 /* ARFaceCameraView.swift in Sources */,
+				407ECE59DF415C8182B06BD3 /* AestheticCameraApp.swift in Sources */,
+				171DF2C8EE21162EF5E6FDBA /* AngleCoverageView.swift in Sources */,
+				988BA8AD2754F22C718DE982 /* AppModel.swift in Sources */,
+				79EE80740E1AFC10369B3E1B /* AppRoute.swift in Sources */,
+				9B7D6E396C86FE0BE370F45F /* AppTheme.swift in Sources */,
+				C6653D9C64D3C45E933C0F34 /* CaptureReviewView.swift in Sources */,
+				C99D0FEA6A3C1328AB495EB3 /* CapturedFrame.swift in Sources */,
+				0363437BE63BF57F2ED6E039 /* FaceCaptureController.swift in Sources */,
+				84F1059257D13CBA4F488DCF /* FaceGuideOverlay.swift in Sources */,
+				041146C231ACBB58B91B3682 /* GuidedCaptureView.swift in Sources */,
+				CDE1A334FAF503BAE1981368 /* HomeView.swift in Sources */,
+				756387CEF4DE8D587ECCB271 /* LocalCaptureImage.swift in Sources */,
+				596C598E7109DF47EE036DAC /* PreparationView.swift in Sources */,
+				949553AE80B80973CECFCA61 /* RootView.swift in Sources */,
+				6149CDA27828B7333A5A905C /* SessionListView.swift in Sources */,
+				CAF1DAD5FA7CCE1786EC6935 /* SessionRepository.swift in Sources */,
+				E4EADFF63BF0EABAC6237084 /* StoredCaptureSession.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0FFE6E31340BDAD5892D55CF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AestheticCamera/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ofirco.aestheticcamera;
+				PRODUCT_NAME = "Aesthetic Camera";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1C3E4248065C5A68A68791CD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		323B3E4BACF6356CD007663B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A97F2C105EF970AF25602E62 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AestheticCamera/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ofirco.aestheticcamera;
+				PRODUCT_NAME = "Aesthetic Camera";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CA6E43B94E0A5E7917389A9C /* Build configuration list for PBXProject "AestheticCamera" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				323B3E4BACF6356CD007663B /* Debug */,
+				1C3E4248065C5A68A68791CD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D45808746A21DB7B42EB69FC /* Build configuration list for PBXNativeTarget "AestheticCamera" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0FFE6E31340BDAD5892D55CF /* Debug */,
+				A97F2C105EF970AF25602E62 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		61EB8E4D65160DAD15995BDC /* XCLocalSwiftPackageReference "Packages/AestheticCameraCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/AestheticCameraCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1FE4DF834C86A8A8B1BB7FAE /* AestheticCameraCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AestheticCameraCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 0A6FAE0EC40D0091F47ECE49 /* Project object */;
+}

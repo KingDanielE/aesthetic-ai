@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "codex/**"
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-tests:
+    name: Core tests
+    runs-on: macos-15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run coverage-engine tests
+        working-directory: Packages/AestheticCameraCore
+        run: swift test
+
+  ios-build:
+    name: iOS simulator build
+    runs-on: macos-15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Resolve package dependencies
+        run: >-
+          xcodebuild
+          -project AestheticCamera.xcodeproj
+          -scheme AestheticCamera
+          -resolvePackageDependencies
+
+      - name: Build app
+        run: >-
+          xcodebuild
+          -project AestheticCamera.xcodeproj
+          -scheme AestheticCamera
+          -configuration Debug
+          -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO
+          build
