@@ -119,7 +119,7 @@ final class FaceCaptureController: NSObject, ObservableObject, ARSessionDelegate
             elevation: metrics.elevation,
             distance: metrics.distance,
             angularSpeed: metrics.angularSpeed,
-            ambientLight: frame.lightEstimate?.ambientIntensity,
+            ambientLight: frame.lightEstimate.map { Double($0.ambientIntensity) },
             faceQuality: latestFaceQuality,
             isFaceTracked: faceAnchor.isTracked,
             hasNeutralExpression: hasNeutralExpression(faceAnchor)
@@ -250,10 +250,10 @@ final class FaceCaptureController: NSObject, ObservableObject, ARSessionDelegate
         )
 
         guard (try? handler.perform([request])) != nil,
-              let quality = request.results?.first?.faceCaptureQuality?.doubleValue else {
+              let quality = request.results?.first?.faceCaptureQuality else {
             return
         }
-        latestFaceQuality = quality
+        latestFaceQuality = Double(quality)
     }
 
     private func hasNeutralExpression(_ anchor: ARFaceAnchor) -> Bool {
@@ -273,10 +273,13 @@ final class FaceCaptureController: NSObject, ObservableObject, ARSessionDelegate
     private func encodeImage(_ pixelBuffer: CVPixelBuffer) -> Data? {
         let image = CIImage(cvPixelBuffer: pixelBuffer).oriented(.leftMirrored)
         guard let colorSpace = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
+        let compressionQuality = CIImageRepresentationOption(
+            rawValue: kCGImageDestinationLossyCompressionQuality as String
+        )
         return ciContext.jpegRepresentation(
             of: image,
             colorSpace: colorSpace,
-            options: [.lossyCompressionQuality: 0.94]
+            options: [compressionQuality: 0.94]
         )
     }
 
