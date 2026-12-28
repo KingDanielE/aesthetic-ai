@@ -2,7 +2,7 @@
 
 ## Product boundary
 
-The prototype creates a reproducible horizontal image sequence. It deliberately does not combine images, render a face model, perform aesthetic analysis, or make medical claims.
+The prototype creates a reproducible horizontal image sequence and can optionally generate an on-device STL scan from TrueDepth depth frames. It deliberately does not make measurements, perform aesthetic analysis, or make medical claims.
 
 ## Capture pipeline
 
@@ -39,7 +39,9 @@ Each accepted image stores:
 - Whether synchronized TrueDepth data was available
 - Measured horizontal angle, elevation, distance, and quality
 
-No 3D reconstruction is performed in the prototype. A later spike must determine whether a single horizontal pass is sufficient or whether a second elevated pass is required for forehead, jaw, and under-chin coverage.
+Optional 3D reconstruction is handled by an Objective-C++ InfiniTAM bridge under `AestheticCamera/Scanner`. The Swift capture controller feeds available TrueDepth frames to the bridge while scan mode is active, then exports `model.stl` into the protected session directory.
+
+A later validation pass must determine whether a single horizontal pass is sufficient or whether a second elevated pass is required for forehead, jaw, and under-chin coverage.
 
 ## Storage
 

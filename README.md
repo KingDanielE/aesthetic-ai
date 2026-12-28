@@ -2,7 +2,7 @@
 
 Aesthetic Camera is an iPhone-first prototype for guided, standardized aesthetic patient capture. A patient keeps their head neutral and moves the front-facing iPhone through a horizontal arc while the app validates coverage and automatically saves the best image for each angle.
 
-The first release stores separate images only. It does not generate a composite, make measurements, diagnose conditions, or recommend treatment.
+The app stores separate standardized images and can optionally create an on-device STL scan from TrueDepth frames. It does not make measurements, diagnose conditions, or recommend treatment.
 
 ## Current prototype
 
@@ -13,7 +13,8 @@ The first release stores separate images only. It does not generate a composite,
 - Automatic capture of one selected image per angle
 - Encrypted anonymous sessions stored only inside the app container
 - Separate-image review ordered from left profile to right profile
-- Face mesh, camera pose, intrinsics, and depth availability retained for future 3D work
+- Face mesh, camera pose, intrinsics, and depth availability retained with capture metadata
+- Optional TrueDepth fusion scan with local STL export inside the session
 
 ## Requirements
 
@@ -53,8 +54,9 @@ This is an engineering baseline, not a legal or regulatory compliance certificat
 
 ## Repository layout
 
-- `AestheticCamera/Camera` — ARKit session and image capture
+- `AestheticCamera/Camera` — ARKit session, image capture, and scan orchestration
 - `AestheticCamera/Features` — onboarding, capture, review, and session UI
+- `AestheticCamera/Scanner` — Objective-C++ InfiniTAM bridge and scanner core
 - `AestheticCamera/Storage` — protected local persistence
 - `Packages/AestheticCameraCore` — testable coverage and quality rules
 - `docs` — capture and architecture decisions

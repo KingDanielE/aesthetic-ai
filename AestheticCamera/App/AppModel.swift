@@ -18,8 +18,12 @@ final class AppModel: ObservableObject {
         "AC-\(UUID().uuidString.prefix(8).uppercased())"
     }
 
-    func persist(sessionID: String, frames: [CapturedFrame]) async throws {
-        let session = try await repository.persist(sessionID: sessionID, frames: frames)
+    func persist(sessionID: String, frames: [CapturedFrame], scanModelURL: URL?) async throws {
+        let session = try await repository.persist(
+            sessionID: sessionID,
+            frames: frames,
+            scanModelURL: scanModelURL
+        )
         sessions.removeAll { $0.id == session.id }
         sessions.insert(session, at: 0)
     }
@@ -37,6 +41,13 @@ final class AppModel: ObservableObject {
         SessionPaths.rootURL
             .appendingPathComponent(sessionID, isDirectory: true)
             .appendingPathComponent(image.filename)
+    }
+
+    func scanModelURL(for session: StoredCaptureSession) -> URL? {
+        guard let filename = session.scanModelFilename else { return nil }
+        return SessionPaths.rootURL
+            .appendingPathComponent(session.id, isDirectory: true)
+            .appendingPathComponent(filename)
     }
 
     private func reloadSessions() async {

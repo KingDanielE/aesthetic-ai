@@ -21,7 +21,7 @@ actor SessionRepository {
         decoder.dateDecodingStrategy = .iso8601
     }
 
-    func persist(sessionID: String, frames: [CapturedFrame]) throws -> StoredCaptureSession {
+    func persist(sessionID: String, frames: [CapturedFrame], scanModelURL: URL?) throws -> StoredCaptureSession {
         try prepareRootDirectory()
 
         let sessionURL = SessionPaths.rootURL.appendingPathComponent(sessionID, isDirectory: true)
@@ -50,11 +50,26 @@ actor SessionRepository {
             )
         }
 
+        let scanModelFilename: String?
+        if let scanModelURL {
+            let filename = "model.stl"
+            let destinationURL = sessionURL.appendingPathComponent(filename)
+            if fileManager.fileExists(atPath: destinationURL.path) {
+                try fileManager.removeItem(at: destinationURL)
+            }
+            try fileManager.copyItem(at: scanModelURL, to: destinationURL)
+            try fileManager.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: destinationURL.path)
+            scanModelFilename = filename
+        } else {
+            scanModelFilename = nil
+        }
+
         let session = StoredCaptureSession(
             id: sessionID,
             createdAt: storedImages.first?.capturedAt ?? Date(),
-            captureVersion: 1,
-            images: storedImages
+            captureVersion: 2,
+            images: storedImages,
+            scanModelFilename: scanModelFilename
         )
         let metadataURL = sessionURL.appendingPathComponent("session.json")
         try encoder.encode(session).write(to: metadataURL, options: [.atomic, .completeFileProtection])

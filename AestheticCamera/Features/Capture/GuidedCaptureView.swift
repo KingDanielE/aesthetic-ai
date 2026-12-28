@@ -107,10 +107,58 @@ struct GuidedCaptureView: View {
                 }
             }
 
+            scanControl
             actionButton
         }
         .glassCard()
         .padding(.bottom, 6)
+    }
+
+    @ViewBuilder
+    private var scanControl: some View {
+        switch controller.scanPhase {
+        case .idle:
+            if controller.phase == .ready || controller.phase == .capturing || controller.phase == .complete {
+                Button {
+                    controller.beginScan()
+                } label: {
+                    Label("Start 3D scan", systemImage: "viewfinder")
+                }
+                .buttonStyle(SecondaryButtonStyle())
+            }
+
+        case .scanning:
+            VStack(spacing: 10) {
+                Text("\(controller.scanFrameCount) depth frames fused")
+                    .font(.subheadline.monospacedDigit())
+                    .foregroundStyle(.secondary)
+
+                Button {
+                    controller.finishScan(sessionID: sessionID)
+                } label: {
+                    Label("Finish 3D scan", systemImage: "cube")
+                }
+                .buttonStyle(SecondaryButtonStyle())
+            }
+
+        case .complete:
+            Label("3D scan ready", systemImage: "cube.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(AppTheme.success)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 11)
+                .background(AppTheme.surface)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+        case let .failed(message):
+            Text(message)
+                .font(.subheadline)
+                .foregroundStyle(AppTheme.danger)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 11)
+                .background(AppTheme.surface)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
     }
 
     @ViewBuilder
@@ -134,7 +182,7 @@ struct GuidedCaptureView: View {
                 }
             }
             .buttonStyle(PrimaryButtonStyle())
-            .disabled(isSaving)
+            .disabled(isSaving || controller.scanPhase == .scanning)
 
         case .unsupported:
             Text("A recent Face ID iPhone is required.")
@@ -179,7 +227,17 @@ struct GuidedCaptureView: View {
         isSaving = true
         Task {
             do {
-                try await appModel.persist(sessionID: sessionID, frames: controller.capturedFrames)
+                let scanModelURL: URL?
+                if case let .complete(url) = controller.scanPhase {
+                    scanModelURL = url
+                } else {
+                    scanModelURL = nil
+                }
+                try await appModel.persist(
+                    sessionID: sessionID,
+                    frames: controller.capturedFrames,
+                    scanModelURL: scanModelURL
+                )
                 onReview(sessionID)
             } catch {
                 saveError = error.localizedDescription

@@ -10,7 +10,7 @@ settings:
     SWIFT_STRICT_CONCURRENCY: minimal
     IPHONEOS_DEPLOYMENT_TARGET: "18.0"
     TARGETED_DEVICE_FAMILY: "1"
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
 packages:
   AestheticCameraCore:
@@ -28,16 +28,40 @@ targets:
       - path: AestheticCamera/Resources/PrivacyInfo.xcprivacy
     dependencies:
       - package: AestheticCameraCore
+      - sdk: AVFoundation.framework
+      - sdk: CoreMotion.framework
+      - sdk: Metal.framework
+      - sdk: SceneKit.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.ofirco.aestheticcamera
+        PRODUCT_BUNDLE_IDENTIFIER: com.aestheticai.daniel
+        DEVELOPMENT_TEAM: 55DT88H6QX
         PRODUCT_NAME: Aesthetic Camera
         INFOPLIST_FILE: AestheticCamera/Resources/Info.plist
+        SWIFT_OBJC_BRIDGING_HEADER: AestheticCamera/AestheticCamera-Bridging-Header.h
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_STYLE: Automatic
         SUPPORTS_MACCATALYST: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CLANG_CXX_LANGUAGE_STANDARD: gnu++14
+        CLANG_CXX_LIBRARY: libc++
+        HEADER_SEARCH_PATHS:
+          - $(inherited)
+          - AestheticCamera/Scanner
+          - AestheticCamera/Scanner/InfiniTAM
+          - AestheticCamera/Scanner/InfiniTAM/ORUtils
+          - AestheticCamera/Scanner/InfiniTAM/ITMLib
+        MTL_HEADER_SEARCH_PATHS:
+          - AestheticCamera/Scanner/InfiniTAM
+          - AestheticCamera/Scanner/InfiniTAM/ORUtils
+          - AestheticCamera/Scanner/InfiniTAM/ITMLib
+        GCC_PREPROCESSOR_DEFINITIONS:
+          - $(inherited)
+          - COMPILE_WITHOUT_CUDA=1
+          - COMPILE_WITH_METAL=1
+          - HAS_LIBCXX=1
+        MTL_PREPROCESSOR_DEFINITIONS: COMPILE_WITHOUT_CUDA __METALC__
         ENABLE_PREVIEWS: YES
     scheme:
       gatherCoverageData: true

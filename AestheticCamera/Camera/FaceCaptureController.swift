@@ -16,6 +16,13 @@ enum CapturePhase: Equatable {
     case failed(String)
 }
 
+enum ScanPhase: Equatable {
+    case idle
+    case scanning
+    case complete(URL)
+    case failed(String)
+}
+
 final class FaceCaptureController: NSObject, ObservableObject, ARSessionDelegate {
     @Published private(set) var phase: CapturePhase = .positioning
     @Published private(set) var guidance = "Center your face inside the guide"
@@ -26,12 +33,15 @@ final class FaceCaptureController: NSObject, ObservableObject, ARSessionDelegate
     @Published private(set) var completedTargets: Set<Double> = []
     @Published private(set) var progress = 0.0
     @Published private(set) var capturedFrames: [CapturedFrame] = []
+    @Published private(set) var scanPhase: ScanPhase = .idle
+    @Published private(set) var scanFrameCount = 0
 
     let requirements = CaptureRequirements.standard180
 
     private weak var session: ARSession?
     private let captureQueue = DispatchQueue(label: "com.ofirco.aestheticcamera.capture", qos: .userInitiated)
     private let ciContext = CIContext(options: [.cacheIntermediates: false])
+    private let scanEngine = AestheticScanEngine()
     private var tracker = CoverageTracker()
     private var captureEnabled = false
     private var lastAngle: Double?
@@ -81,9 +91,49 @@ final class FaceCaptureController: NSObject, ObservableObject, ARSessionDelegate
         UINotificationFeedbackGenerator().notificationOccurred(.success)
     }
 
+    func beginScan() {
+        captureQueue.async {
+            self.scanEngine.reset()
+            self.scanEngine.setFusionEnabled(true)
+        }
+
+        scanFrameCount = 0
+        scanPhase = .scanning
+        guidance = "Move slowly while the 3D scan builds"
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+    }
+
+    func finishScan(sessionID: String) {
+        captureQueue.async {
+            self.scanEngine.setFusionEnabled(false)
+            let outputURL = FileManager.default.temporaryDirectory
+                .appendingPathComponent("\(sessionID)-scan", isDirectory: true)
+                .appendingPathComponent("model.stl")
+
+            do {
+                try FileManager.default.createDirectory(
+                    at: outputURL.deletingLastPathComponent(),
+                    withIntermediateDirectories: true
+                )
+                try self.scanEngine.exportSTL(to: outputURL)
+                DispatchQueue.main.async {
+                    self.scanPhase = .complete(outputURL)
+                    self.guidance = "3D scan ready"
+                    UINotificationFeedbackGenerator().notificationOccurred(.success)
+                }
+            } catch {
+                DispatchQueue.main.async {
+                    self.scanPhase = .failed(error.localizedDescription)
+                    self.guidance = "3D scan could not be completed"
+                }
+            }
+        }
+    }
+
     func stop() {
         captureQueue.async {
             self.captureEnabled = false
+            self.scanEngine.setFusionEnabled(false)
         }
         session?.pause()
     }
@@ -130,6 +180,8 @@ final class FaceCaptureController: NSObject, ObservableObject, ARSessionDelegate
         } else {
             processPositioning(sample: sample, metrics: metrics)
         }
+
+        processScanFrameIfNeeded(frame)
     }
 
     private func processPositioning(sample: CaptureSample, metrics: CaptureMetrics) {
@@ -138,7 +190,7 @@ final class FaceCaptureController: NSObject, ObservableObject, ARSessionDelegate
             self.publish(metrics: metrics)
             self.currentQuality = sample.faceQuality
             self.guidance = issue?.instruction ?? "Position looks good"
-            if self.phase != .unsupported && !self.isFailurePhase {
+            if self.phase != .unsupported && !self.isFailurePhase && self.phase != .complete {
                 self.phase = issue == nil ? .ready : .positioning
             }
         }
@@ -294,6 +346,32 @@ final class FaceCaptureController: NSObject, ObservableObject, ARSessionDelegate
             imageHeight: Int(frame.camera.imageResolution.height),
             capturedDepthWasAvailable: frame.capturedDepthData != nil
         )
+    }
+
+    private func processScanFrameIfNeeded(_ frame: ARFrame) {
+        guard case .scanning = scanPhase else { return }
+        guard let depthData = frame.capturedDepthData else {
+            DispatchQueue.main.async {
+                self.guidance = "Waiting for TrueDepth frames"
+            }
+            return
+        }
+
+        do {
+            try scanEngine.process(depthData: depthData)
+            let processedFrames = scanEngine.processedFrameCount
+            DispatchQueue.main.async {
+                self.scanFrameCount = processedFrames
+                if case .scanning = self.scanPhase {
+                    self.guidance = "3D scan frames: \(processedFrames)"
+                }
+            }
+        } catch {
+            DispatchQueue.main.async {
+                self.scanPhase = .failed(error.localizedDescription)
+                self.guidance = "3D scan stopped"
+            }
+        }
     }
 
     private func flattened(_ matrix: simd_float4x4) -> [Float] {

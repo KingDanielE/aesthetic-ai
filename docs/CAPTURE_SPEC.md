@@ -23,7 +23,7 @@ A session completes only when every target angle has an accepted image. The inte
 - Nineteen ordered JPEG images
 - Per-image quality and pose metadata
 - Per-image ARKit face geometry and camera calibration metadata
-- No combined image or 3D model
+- Optional STL scan generated on device from TrueDepth frames
 
 ## Initial acceptance checks
 

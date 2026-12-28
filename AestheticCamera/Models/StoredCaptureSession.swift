@@ -17,8 +17,12 @@ struct StoredCaptureSession: Codable, Hashable, Identifiable, Sendable {
     let createdAt: Date
     let captureVersion: Int
     let images: [StoredCaptureImage]
+    let scanModelFilename: String?
 
     var progressLabel: String {
-        "\(images.count) angles"
+        if scanModelFilename != nil {
+            return "\(images.count) angles + 3D scan"
+        }
+        return "\(images.count) angles"
     }
 }

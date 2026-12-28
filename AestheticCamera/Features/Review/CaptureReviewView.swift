@@ -23,6 +23,15 @@ struct CaptureReviewView: View {
                     VStack(alignment: .leading, spacing: 22) {
                         summary(session)
 
+                        if let modelURL = appModel.scanModelURL(for: session) {
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text("3D scan")
+                                    .font(.headline)
+                                ScanModelPreview(url: modelURL)
+                            }
+                            .glassCard()
+                        }
+
                         LazyVGrid(columns: columns, spacing: 10) {
                             ForEach(session.images) { image in
                                 captureTile(image, sessionID: session.id)
@@ -97,7 +106,10 @@ struct CaptureReviewView: View {
 
             Text("\(session.images.count) separate standardized images")
                 .font(.headline)
-            Text("Images are ordered from left profile to right profile. No composite or 3D model has been generated.")
+            Text(session.scanModelFilename == nil
+                ? "Images are ordered from left profile to right profile. No composite or 3D model has been generated."
+                : "Images are ordered from left profile to right profile. A fused STL scan is stored with this session."
+            )
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }

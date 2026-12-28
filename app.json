@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Aesthetic Camera",
+    "slug": "aesthetic-camera",
+    "version": "1.0",
+    "ios": {
+      "bundleIdentifier": "com.aestheticai.daniel",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    }
+  }
+}
